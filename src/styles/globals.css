@@ -1,0 +1,160 @@
+@import './theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Oswald', Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  *:focus-visible {
+    outline: 1px solid var(--color-metallic-silver);
+    outline-offset: 3px;
+  }
+
+  /* The custom cursor replaces the native pointer on fine-pointer devices only. */
+  @media (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none !important;
+    }
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(217, 217, 224, 0.18);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(215, 25, 54, 0.65);
+  }
+}
+
+@layer utilities {
+  .font-display-tight {
+    font-family: 'Oswald', Impact, sans-serif;
+    letter-spacing: 0.015em;
+    line-height: 0.94;
+  }
+
+  .text-chrome {
+    background: linear-gradient(180deg, #ffffff 0%, #d9d9e0 58%, #7d7885 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline-t {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .hairline-b {
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .surface-noise {
+    background-image: radial-gradient(rgba(217, 217, 224, 0.05) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+
+  /* Subtle metallic chamfered edge for high-impact CTAs */
+  .clip-angled {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .clip-angled-sm {
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  /* Outlined (stroked) display type for ghost words and secondary headline lines */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 240, 245, 0.34);
+  }
+
+  .text-outline-strong {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(242, 240, 245, 0.6);
+  }
+
+  /* Signature red → silver → neon red gradient type */
+  .text-gradient-red {
+    background: linear-gradient(90deg, #d71936 0%, #d9d9e0 50%, #ff2a45 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .animate-marquee {
+    animation: ror-marquee 42s linear infinite;
+  }
+
+  @keyframes ror-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

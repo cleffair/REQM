@@ -1,0 +1,57 @@
+/* ============================================================================
+   ROR — REQUIEM OF REAPERS
+   Centralized Design Tokens (Theme Layer)
+   Adjust brand values here to propagate changes across the entire application.
+   ============================================================================ */
+
+:root {
+  /* Core Surfaces */
+  --color-bg-primary: #080609;
+  --color-bg-secondary: #111014;
+  --color-bg-elevated: #19161d;
+
+  /* Typography Colors */
+  --color-text-primary: #f2f0f5;
+  --color-text-secondary: #a5a0ab;
+  --color-text-muted: #6f6a77;
+
+  /* Brand Accents */
+  --color-accent-red: #d71936;
+  --color-accent-red-soft: rgba(215, 25, 54, 0.16);
+  --color-accent-red-glow: rgba(215, 25, 54, 0.32);
+
+  --color-accent-neon: #ff2a45;
+  --color-accent-neon-soft: rgba(255, 42, 69, 0.16);
+  --color-accent-neon-glow: rgba(255, 42, 69, 0.3);
+
+  --color-metallic-silver: #d9d9e0;
+  --color-metallic-dim: rgba(217, 217, 224, 0.55);
+
+  /* Hairline Borders */
+  --color-border-subtle: rgba(217, 217, 224, 0.1);
+  --color-border-strong: rgba(217, 217, 224, 0.24);
+
+  /* Ambient Lighting */
+  --ambient-red-spot: radial-gradient(
+    ellipse 55% 45% at 88% 12%,
+    rgba(215, 25, 54, 0.12) 0%,
+    transparent 68%
+  );
+  --ambient-neon-spot: radial-gradient(
+    ellipse 50% 45% at 12% 18%,
+    rgba(255, 42, 69, 0.12) 0%,
+    transparent 68%
+  );
+
+  /* Layout Rhythm */
+  --nav-height: 4.5rem;
+  --container-max: 90rem;
+  --gutter-x: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 380ms;
+  --duration-slow: 680ms;
+}
+
